@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAHID Store - Local Grocery Shop</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: #4CAF50; /* Green */
+            color: #fff;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #FFD700; /* Yellow */
+        }
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: #fff;
+            margin: 3px 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, #4CAF50, #FFD700);
+            color: #fff;
+            padding: 100px 0 50px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            background-color: #FFD700;
+            color: #333;
+            padding: 0.75rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #fff;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #4CAF50;
+        }
+
+        /* About Section */
+        .about {
+            background-color: #fff;
+            text-align: center;
+        }
+
+        /* Products Section */
+        .products {
+            background-color: #f4f4f4;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-card h3 {
+            padding: 1rem;
+            color: #4CAF50;
+        }
+
+        /* Order Form */
+        .order-form {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .order-form h3 {
+            margin-bottom: 1rem;
+            color: #4CAF50;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: #f4f4f4;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        .contact-item {
+            text-align: center;
+            margin: 1rem;
+        }
+        .contact-item h4 {
+            color: #4CAF50;
+        }
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+        }
+        .map {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #4CAF50;
+            color: #fff;
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #4CAF50;
+                padding: 1rem 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">JAHID Store</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="menu-toggle" id="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Welcome to JAHID Store</h1>
+            <p>Your one-stop shop for all daily grocery needs.</p>
+            <a href="#order" class="btn">Order Now</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <p>JAHID Store is a local grocery shop serving the community with fresh and quality products. We offer a wide range of items including chips, biscuits, cigarettes, gutka, cold drinks, daily grocery items, and household products.</p>
+        </div>
+    </section>
+
+    <section id="products" class="products">
+        <div class="container">
+            <h2>Our Products</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-card">
+  <img src="chips.jpg" alt="Chips" width="100%">
+  <h3>Lays Chips</h3>
+  <p>Price: ₹40</p>
+</div>
+                    
+                </div>
+                <div class="product-card">
+  <img src="biscuit.jpg" alt="Biscuit" width="100%">
+  <h3>Parle-G Biscuit</h3>
+  <p>Price: ₹10</p>
+</div>
+            
+                
+                
+                
+                    <div class="product-card">
+  <div class="product-card">
+    <img src="advance.jpg" alt="Advance Cigarette" width="100%">
+    <h3>Advance Cigarette</h3>
+    <p>Price: ₹15</p>
+</div>
+
+<div class="product-card">
+    <img src="Gold_Flake.jpg" alt="Gold Flake Cigarette" width="100%">
+    <h3>Gold Flake Cigarette</h3>
+    <p>Price: ₹12</p>
+</div>
+                    
+                </div>
+                
+<div class="product-card">
+  <img src="signature.jpg" alt="Signature Gutkha" width="100%">
+  <h3>Signature Gutkha</h3>
+  <p>Price: ₹12</p>
+</div>
+
+<div class="product-card">
+  <img src="dilbag.jpg" alt="Dilbag Gutkha" width="100%">
+  <h3>Dilbag Gutkha</h3>
+  <p>Price: ₹6</p>
+</div>
+
+<div class="product-card">
+  <img src="tansen.jpg" alt="Tansen Gutkha" width="100%">
+  <h3>Tansen Gutkha</h3>
+  <p>Price: ₹5</p>
+</div>
+              
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/250x200?text=Cold+Drinks" alt="Cold Drinks">
+                    <h3>Cold Drinks</h3>
+                </div>
+                <div class="product-card">
+                    <img src="https://via.placeholder.com/250x200?text=Grocery+Items" alt="Grocery Items">
+                    <h3>Grocery Items</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="order" class="products">
+        <div class="container">
+            <h2>Place Your Order</h2>
+            <div class="order-form">
+                <<<a href="https://wa.me/917690045587?text=Hello%20I%20want%20to%20order" target="_blank">
+   <button type="button">Order on WhatsApp</button>
+</a>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone:</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="product">Product:</label>
+                        <select id="product" name="product" required>
+                            <option value="">Select Product</option>
+                            <option value="chips">Chips</option>
+                            <option value="biscuits">Biscuits</option>
+                            <option value="cigarettes">Cigarettes</option>
+                            <option value="gutka">Gutka</option>
+                            <option value="cold-drinks">Cold Drinks</option>
+                            <option value="grocery-items">Grocery Items</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Quantity:</label>
+                        <input type="number" id="quantity" name="quantity" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address:</label>
+                        <textarea id="address" name="address" required></textarea>
+                    </div>
+                    <button type="submit">Submit Order</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>Phone</h4>
+                    <p>+(91)+918003361010 </p>
+                </div>
+                <div class="contact-item">
+                    <h4>Address</h4>
+                    <p>ZAHID STORE QURESHI Colony sahil ki dukan ki pass chirawa rajasthan (333026)   </p>
+                </div>
+                <div class="contact-item">
+                    <a href="https://wa.me/9351585920" class="whatsapp-btn">Contact on WhatsApp</a>
+                </div>
+            </div>
+            <div class="map">
+                <h3>Our Location</h3>
+                < <div class="map">
+  <h3>Our Location</h3>
+  <p>Qureshi General Store, Muslim Colony, Solanki Colony, Chirawa, Rajasthan 333026</p>
+  
+  <a href="https://www.google.com/maps/search/?api=1&query=Qureshi+General+Store+Chirawa"
+     target="_blank"
+     style="display:inline-block; margin-top:10px; padding:10px 20px; background:#4CAF50; color:white; text-decoration:none; border-radius:5px;">
+     Open in Google Maps
+  </a>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 JAHID Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+                navLinks.classList.remove('active'); // Close menu on mobile
+        // Order form submission
+    <script src="script.js"></script>
+</body>
+</html>
